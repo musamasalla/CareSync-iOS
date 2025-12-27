@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="Announcement" representedClassName="Announcement" syncable="YES">
+        <attribute name="content" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isPinned" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="announcements" inverseEntity="CareRecipient"/>
+        <relationship name="postedBy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="announcements" inverseEntity="Caregiver"/>
+    </entity>
+    <entity name="Appointment" representedClassName="Appointment" syncable="YES">
+        <attribute name="appointmentDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="appointmentType" optional="YES" attributeType="String"/>
+        <attribute name="doctorName" optional="YES" attributeType="String"/>
+        <attribute name="followUpNeeded" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="location" optional="YES" attributeType="String"/>
+        <attribute name="nextAppointmentDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="questionsToAsk" optional="YES" attributeType="String"/>
+        <relationship name="assignedCaregiver" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="appointments" inverseEntity="Caregiver"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="appointments" inverseEntity="CareRecipient"/>
+    </entity>
+    <entity name="CareRecipient" representedClassName="CareRecipient" syncable="YES">
+        <attribute name="age" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="careLevel" optional="YES" attributeType="String"/>
+        <attribute name="careLocation" optional="YES" attributeType="String"/>
+        <attribute name="conditions" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="photoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="relationship" optional="YES" attributeType="String"/>
+        <relationship name="announcements" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Announcement" inverseName="careRecipient" inverseEntity="Announcement"/>
+        <relationship name="appointments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Appointment" inverseName="careRecipient" inverseEntity="Appointment"/>
+        <relationship name="caregivers" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="careRecipient" inverseEntity="Caregiver"/>
+        <relationship name="careTasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CareTask" inverseName="careRecipient" inverseEntity="CareTask"/>
+        <relationship name="incidents" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Incident" inverseName="careRecipient" inverseEntity="Incident"/>
+        <relationship name="medications" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Medication" inverseName="careRecipient" inverseEntity="Medication"/>
+        <relationship name="shifts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Shift" inverseName="careRecipient" inverseEntity="Shift"/>
+        <relationship name="vitalSigns" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="VitalSign" inverseName="careRecipient" inverseEntity="VitalSign"/>
+    </entity>
+    <entity name="Caregiver" representedClassName="Caregiver" syncable="YES">
+        <attribute name="colorIndex" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="inviteStatus" optional="YES" attributeType="String" defaultValueString="pending"/>
+        <attribute name="isCurrentUser" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isPrimary" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="photoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="relationship" optional="YES" attributeType="String"/>
+        <attribute name="role" optional="YES" attributeType="String"/>
+        <relationship name="announcements" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Announcement" inverseName="postedBy" inverseEntity="Announcement"/>
+        <relationship name="appointments" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Appointment" inverseName="assignedCaregiver" inverseEntity="Appointment"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="caregivers" inverseEntity="CareRecipient"/>
+        <relationship name="completedTasks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CareTask" inverseName="completedBy" inverseEntity="CareTask"/>
+        <relationship name="handoffReports" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="HandoffReport" inverseName="caregiver" inverseEntity="HandoffReport"/>
+        <relationship name="incidents" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Incident" inverseName="reportedBy" inverseEntity="Incident"/>
+        <relationship name="medicationLogs" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="MedicationLog" inverseName="givenBy" inverseEntity="MedicationLog"/>
+        <relationship name="shifts" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Shift" inverseName="assignedTo" inverseEntity="Shift"/>
+        <relationship name="vitalSigns" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="VitalSign" inverseName="recordedBy" inverseEntity="VitalSign"/>
+    </entity>
+    <entity name="CareTask" representedClassName="CareTask" syncable="YES">
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="completedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isCompleted" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isRecurring" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="recurringPattern" optional="YES" attributeType="String"/>
+        <attribute name="scheduledTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="careTasks" inverseEntity="CareRecipient"/>
+        <relationship name="completedBy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="completedTasks" inverseEntity="Caregiver"/>
+        <relationship name="shift" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Shift" inverseName="tasks" inverseEntity="Shift"/>
+    </entity>
+    <entity name="HandoffReport" representedClassName="HandoffReport" syncable="YES">
+        <attribute name="activities" optional="YES" attributeType="String"/>
+        <attribute name="bathroomVisits" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="concerns" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fluidIntake" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="mealsEaten" optional="YES" attributeType="String"/>
+        <attribute name="moodRating" attributeType="Integer 16" defaultValueString="2" usesScalarValueType="YES"/>
+        <attribute name="nextCaregiverNotes" optional="YES" attributeType="String"/>
+        <attribute name="painLevel" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="sleepQuality" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="caregiver" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="handoffReports" inverseEntity="Caregiver"/>
+        <relationship name="shift" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Shift" inverseName="handoffReport" inverseEntity="Shift"/>
+    </entity>
+    <entity name="Incident" representedClassName="Incident" syncable="YES">
+        <attribute name="actionTaken" optional="YES" attributeType="String"/>
+        <attribute name="descriptionText" optional="YES" attributeType="String"/>
+        <attribute name="followUpNeeded" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="occurredAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="photoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="severity" optional="YES" attributeType="String"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="incidents" inverseEntity="CareRecipient"/>
+        <relationship name="reportedBy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="incidents" inverseEntity="Caregiver"/>
+    </entity>
+    <entity name="MedicalContact" representedClassName="MedicalContact" syncable="YES">
+        <attribute name="address" optional="YES" attributeType="String"/>
+        <attribute name="contactType" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isEmergency" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="specialty" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="Medication" representedClassName="Medication" syncable="YES">
+        <attribute name="dosage" optional="YES" attributeType="String"/>
+        <attribute name="form" optional="YES" attributeType="String"/>
+        <attribute name="frequency" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isActive" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="pharmacy" optional="YES" attributeType="String"/>
+        <attribute name="pillPhotoData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="prescribingDoctor" optional="YES" attributeType="String"/>
+        <attribute name="purpose" optional="YES" attributeType="String"/>
+        <attribute name="refillDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="times" optional="YES" attributeType="String"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="medications" inverseEntity="CareRecipient"/>
+        <relationship name="logs" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MedicationLog" inverseName="medication" inverseEntity="MedicationLog"/>
+    </entity>
+    <entity name="MedicationLog" representedClassName="MedicationLog" syncable="YES">
+        <attribute name="givenAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="painLevelAfter" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="painLevelBefore" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="scheduledTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="wasGiven" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="wasMissed" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="givenBy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="medicationLogs" inverseEntity="Caregiver"/>
+        <relationship name="medication" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Medication" inverseName="logs" inverseEntity="Medication"/>
+    </entity>
+    <entity name="Shift" representedClassName="Shift" syncable="YES">
+        <attribute name="endTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isRecurring" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="location" optional="YES" attributeType="String"/>
+        <attribute name="recurringPattern" optional="YES" attributeType="String"/>
+        <attribute name="specialInstructions" optional="YES" attributeType="String"/>
+        <attribute name="startTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="status" optional="YES" attributeType="String" defaultValueString="pending"/>
+        <relationship name="assignedTo" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="shifts" inverseEntity="Caregiver"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="shifts" inverseEntity="CareRecipient"/>
+        <relationship name="handoffReport" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="HandoffReport" inverseName="shift" inverseEntity="HandoffReport"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CareTask" inverseName="shift" inverseEntity="CareTask"/>
+    </entity>
+    <entity name="VitalSign" representedClassName="VitalSign" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="recordedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="secondaryValue" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <attribute name="value" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <relationship name="careRecipient" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CareRecipient" inverseName="vitalSigns" inverseEntity="CareRecipient"/>
+        <relationship name="recordedBy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Caregiver" inverseName="vitalSigns" inverseEntity="Caregiver"/>
+    </entity>
+</model>
